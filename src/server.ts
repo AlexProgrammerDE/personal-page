@@ -5,7 +5,7 @@ const redirects: Record<string, string> = {
   "/github": "https://github.com/AlexProgrammerDE",
 };
 
-export default {
+const server = {
   async fetch(request: Request) {
     const url = new URL(request.url);
     const target = redirects[url.pathname.replace(/\/$/u, "")];
@@ -24,3 +24,5 @@ export default {
     return response;
   },
 };
+
+export default server;
