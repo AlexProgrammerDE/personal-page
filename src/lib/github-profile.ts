@@ -10,7 +10,7 @@ export class GithubConfigError extends taggedErrorClass<
 >()("GithubConfigError", {
   cause: Schema.Unknown,
 }) {
-  override get message() {
+  public override get message() {
     return "Could not create the GitHub client";
   }
 }
@@ -22,7 +22,7 @@ export class GithubRequestError extends taggedErrorClass<
   route: Schema.String,
   cause: Schema.Unknown,
 }) {
-  override get message() {
+  public override get message() {
     return `GitHub request failed: ${this.route}`;
   }
 }
@@ -34,7 +34,7 @@ export class GithubResponseError extends taggedErrorClass<
   route: Schema.String,
   cause: Schema.Unknown,
 }) {
-  override get message() {
+  public override get message() {
     return `Unexpected GitHub response: ${this.route}`;
   }
 }
