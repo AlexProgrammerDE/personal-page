@@ -50,14 +50,20 @@ const makeOctokit = Effect.fn("GithubClient.makeOctokit")(function* () {
             authStrategy: createAppAuth,
             auth: {
               appId,
-              privateKey: Option.getOrUndefined(
-                Option.map(config.privateKey, (key) =>
-                  Redacted.value(key).replaceAll(String.raw`\n`, "\n"),
+              privateKey: config.privateKey.pipe(
+                Option.map((key) =>
+                  Redacted.value(key).replaceAll(
+                    String.raw`
+`,
+                    "\n",
+                  ),
                 ),
+                Option.getOrUndefined,
               ),
               clientId: Option.getOrUndefined(config.clientId),
-              clientSecret: Option.getOrUndefined(
-                Option.map(config.clientSecret, Redacted.value),
+              clientSecret: config.clientSecret.pipe(
+                Option.map(Redacted.value),
+                Option.getOrUndefined,
               ),
               installationId: Option.getOrUndefined(config.installationId),
             },
