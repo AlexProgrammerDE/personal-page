@@ -10,6 +10,9 @@ pre-commit:
     - name: oxfmt
       run: bunx --no-install oxfmt --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true
+    - name: ui-lint-exceptions
+      glob: ".oxlintrc.json"
+      run: bun run lint:exceptions
 
 pre-push:
   commands:

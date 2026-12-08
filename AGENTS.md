@@ -25,6 +25,13 @@
 
 - Use `gap-*` utilities for spacing between elements. Do not use `space-*` utilities.
 
+## UI lint policy
+
+- `@shadcn/lint` runs in Oxlint. Run `bun run lint` after UI changes and fix every error.
+- Style elements with theme tokens from `src/styles/globals.css`. Do not use raw palette colors (`bg-gray-900`), arbitrary values (`bg-[#24292e]`, `w-[90vw]`), or inline styles. Add a `--color-*` token when a new color is needed.
+- Do not use arbitrary variants (`[&>li]:mt-0`) or the important modifier (`mt-0!`).
+- Every lint exception needs a reason comment. `bun run lint:exceptions` fails when the exception counts in `.oxlintrc.json` grow. Lower its baseline when you remove one.
+
 ## Design skills
 
 - For visual design work, use `frontend-design`.

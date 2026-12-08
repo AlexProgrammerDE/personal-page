@@ -17,7 +17,8 @@
   "jsPlugins": [
     "@tanstack/eslint-plugin-router",
     { "name": "react-hooks-js", "specifier": "eslint-plugin-react-hooks" },
-    "eslint-plugin-better-tailwindcss"
+    "eslint-plugin-better-tailwindcss",
+    "@shadcn/lint"
   ],
   "categories": {
     "nursery": "error",
@@ -39,6 +40,9 @@
   "settings": {
     "better-tailwindcss": {
       "entryPoint": "src/styles/globals.css"
+    },
+    "shadcn": {
+      "note": "See AGENTS.md, UI lint policy."
     }
   },
   "ignorePatterns": [
@@ -288,6 +292,12 @@
     "effecttsgo/effect-try-without-catch": "error",
     "effecttsgo/strict-effect-provide": "error",
     "better-tailwindcss/no-conflicting-classes": "error",
+    "shadcn/no-restyle": ["error", { "allow": ["layout"] }],
+    "shadcn/no-raw-colors": "error",
+    "shadcn/no-arbitrary-values": "error",
+    "shadcn/no-inline-styles": "error",
+    "shadcn/no-unknown-classes": "error",
+    "shadcn/require-static-classes": "error",
     "better-tailwindcss/no-duplicate-classes": "error",
     "better-tailwindcss/no-deprecated-classes": "error",
     "better-tailwindcss/enforce-canonical-classes": "error",
