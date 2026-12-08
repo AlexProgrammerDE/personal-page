@@ -336,8 +336,8 @@ export default function Index({
                   src="https://spotify-recently-played-readme.vercel.app/api?user=songraper"
                 />
               </a>
-              <div className="mt-4 flex h-full flex-row rounded-md bg-[#24292E] p-2 md:mt-0 md:ml-2">
-                <div className="mx-auto inline-flex rounded-md border-8 border-[#24292E]">
+              <div className="mt-4 flex h-full flex-row rounded-md bg-github p-2 md:mt-0 md:ml-2">
+                <div className="mx-auto inline-flex rounded-md border-8 border-github">
                   <img
                     title={userData.bio}
                     src={userData.avatar}
@@ -422,7 +422,7 @@ export default function Index({
               <div className="flex flex-row md:justify-center">
                 <a
                   href="https://github.com/AlexProgrammerDE"
-                  className="flex flex-row rounded-md bg-[#24292E] px-4 py-2.5 font-bold shadow-lg"
+                  className="flex flex-row rounded-md bg-github px-4 py-2.5 font-bold shadow-lg"
                 >
                   <p className="mr-2 flex flex-col justify-center">
                     Follow me on
@@ -431,7 +431,7 @@ export default function Index({
                 </a>
               </div>
             </div>
-            <div className="mx-4 w-[90vw] border md:mx-0 md:w-0.5" />
+            <div className="mx-4 border md:mx-0 md:w-0.5" />
             <div className="mx-4 mt-3 flex flex-col md:mt-0">
               <div className="mb-2 flex flex-wrap gap-2">
                 <a

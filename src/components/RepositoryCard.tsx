@@ -2,32 +2,33 @@ import { ArchiveIcon, CodeIcon, GitForkIcon, StarIcon } from "lucide-react";
 import * as motion from "motion/react-client";
 
 import type { Repository } from "~/lib/github-types";
+import { cn } from "~/lib/utils";
 
-function getColorForLanguage(language: string) {
+function getLanguageColorClass(language: string) {
   switch (language) {
     case "TypeScript": {
-      return "#1f9edb";
+      return "text-language-typescript";
     }
     case "JavaScript": {
-      return "#f1e05a";
+      return "text-language-javascript";
     }
     case "HTML": {
-      return "#e34c26";
+      return "text-language-html";
     }
     case "CSS": {
-      return "#563d7c";
+      return "text-language-css";
     }
     case "Shell": {
-      return "#89e051";
+      return "text-language-shell";
     }
     case "Python": {
-      return "#3572A5";
+      return "text-language-python";
     }
     case "Java": {
-      return "#b07219";
+      return "text-language-java";
     }
     default: {
-      return "#FFFFFF";
+      return "text-language-other";
     }
   }
 }
@@ -81,7 +82,7 @@ export default function RepositoryCard({ repo }: { repo: Repository }) {
           <div className="flex grow flex-col justify-end">
             <div className="mt-2 flex flex-row">
               <div className="mr-2 flex flex-row">
-                <StarIcon className="my-auto mr-1 size-6 text-yellow-300" />
+                <StarIcon className="my-auto mr-1 size-6 text-star" />
                 <p className="my-auto font-bold">{repo.stars}</p>
               </div>
               <div className="mr-2 flex flex-row">
@@ -91,8 +92,10 @@ export default function RepositoryCard({ repo }: { repo: Repository }) {
               <div className="mr-2 flex flex-row">
                 <CodeIcon className="my-auto mr-1 size-6" />
                 <p
-                  className="my-auto font-bold"
-                  style={{ color: getColorForLanguage(repo.language) }}
+                  className={cn(
+                    "my-auto font-bold",
+                    getLanguageColorClass(repo.language),
+                  )}
                 >
                   {repo.language}
                 </p>

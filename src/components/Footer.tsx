@@ -4,7 +4,7 @@ export default function Footer() {
       <p className="mx-auto flex flex-row justify-center md:mx-0.5">
         Powered by ❤️ and{" "}
         <a
-          className="ml-1 text-fuchsia-400"
+          className="ml-1 text-link"
           href="https://github.com/AlexProgrammerDE/personal-page"
         >
           open source

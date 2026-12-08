@@ -49,13 +49,13 @@ export default function AboutMeBlock() {
   const [isEditing, setIsEditing] = useState<boolean>(false);
 
   return (
-    <div className="flex size-full grow flex-col rounded-2xl border border-gray-700 bg-gray-900">
-      <div className="flex h-20 flex-row rounded-t-2xl bg-gray-800">
+    <div className="flex size-full grow flex-col rounded-2xl border border-editor-border bg-editor">
+      <div className="flex h-20 flex-row rounded-t-2xl bg-editor-toolbar">
         <button
           type="button"
           className={cn(
             "flex w-32 flex-row justify-center rounded-tl-2xl p-2 text-lg font-bold md:w-40 md:text-xl",
-            { "bg-gray-900": !isEditing },
+            { "bg-editor": !isEditing },
           )}
           onMouseDown={() => {
             setIsEditing(false);
@@ -68,7 +68,7 @@ export default function AboutMeBlock() {
           type="button"
           className={cn(
             "flex w-32 flex-row justify-center rounded-tr-none p-2 text-lg font-bold md:w-40 md:text-xl",
-            { "bg-gray-900": isEditing },
+            { "bg-editor": isEditing },
           )}
           onMouseDown={() => {
             setIsEditing(true);
