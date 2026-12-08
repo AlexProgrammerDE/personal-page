@@ -180,17 +180,22 @@
     "effecttsgo/deterministic-keys": "error",
     "effecttsgo/effect-do-notation": "error",
     "effecttsgo/for-loop-push-to-for-each": "error",
+    "effecttsgo/instance-of-schema": "error",
     "effecttsgo/map-map-error-to-map-both": "error",
     "effecttsgo/missed-pipeable-opportunity": "error",
     "effecttsgo/missing-concurrency-option": "error",
     "effecttsgo/missing-effect-service-dependency": "error",
     "effecttsgo/missing-pipeable-signature": "error",
     "effecttsgo/nested-effect-gen-yield": "error",
+    "effecttsgo/new-promise": "error",
     "effecttsgo/new-schema-class": "error",
     "effecttsgo/prefer-barrel-import": "error",
+    "effecttsgo/prefer-effect-number": "error",
+    "effecttsgo/prefer-effect-record": "error",
     "effecttsgo/prefer-namespace-import": "error",
     "effecttsgo/prefer-schema-type-property": "error",
     "effecttsgo/provide-merge-all-to-array": "error",
+    "effecttsgo/schema-sync": "error",
     "effecttsgo/schema-union-of-literals": "error",
     "effecttsgo/service-not-as-class": "error",
     "effecttsgo/strict-boolean-expressions": "error",
@@ -365,6 +370,18 @@
     "eslint/arrow-body-style": "error"
   },
   "overrides": [
+    {
+      "files": ["scripts/**", "*.config.ts", "**/*.test.ts"],
+      "rules": {
+        "effecttsgo/schema-sync": "off"
+      }
+    },
+    {
+      "files": ["**/*.test.ts"],
+      "rules": {
+        "effecttsgo/new-promise": "off"
+      }
+    },
     {
       "files": ["**/*.{ts,tsx,mts,cts}"],
       "rules": {

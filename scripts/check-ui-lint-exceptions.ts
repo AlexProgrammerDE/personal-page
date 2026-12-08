@@ -1,5 +1,7 @@
 // Fails when the shadcn lint exception lists in .oxlintrc.json grow.
 // The baseline may only go down. Lower it when you remove an exception.
+import { Record as EffectRecord } from "effect";
+
 import config from "../.oxlintrc.json" with { type: "json" };
 import { countApplyViolations } from "./count-apply-violations";
 
@@ -56,9 +58,9 @@ const stylesheets: string[] = [globals];
 const counts: typeof baseline = {
   overrideFiles: records(root["overrides"])
     .filter((override) =>
-      Object.keys(isRecord(override["rules"]) ? override["rules"] : {}).some(
-        (rule) => rule.startsWith("shadcn/"),
-      ),
+      EffectRecord.keys(
+        isRecord(override["rules"]) ? override["rules"] : {},
+      ).some((rule) => rule.startsWith("shadcn/")),
     )
     .reduce((total, override) => total + listLength(override["files"]), 0),
   // The default `allow: ["layout"]` is not an exception.

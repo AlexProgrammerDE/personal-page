@@ -5,6 +5,14 @@ const redirects: Record<string, string> = {
   "/github": "https://github.com/AlexProgrammerDE",
 };
 
+const securityHeaders = [
+  ["X-DNS-Prefetch-Control", "on"],
+  ["X-XSS-Protection", "0"],
+  ["X-Frame-Options", "SAMEORIGIN"],
+  ["X-Content-Type-Options", "nosniff"],
+  ["X-Accel-Buffering", "no"],
+] as const;
+
 const server = {
   async fetch(request: Request) {
     const url = new URL(request.url);
@@ -13,13 +21,7 @@ const server = {
       return Response.redirect(target, 307);
     const original = await handler.fetch(request);
     const response = new Response(original.body, original);
-    for (const [key, value] of Object.entries({
-      "X-DNS-Prefetch-Control": "on",
-      "X-XSS-Protection": "0",
-      "X-Frame-Options": "SAMEORIGIN",
-      "X-Content-Type-Options": "nosniff",
-      "X-Accel-Buffering": "no",
-    }))
+    for (const [key, value] of securityHeaders)
       response.headers.set(key, value);
     return response;
   },
