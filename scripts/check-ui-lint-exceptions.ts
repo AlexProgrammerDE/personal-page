@@ -1,12 +1,19 @@
 // Fails when the shadcn lint exception lists in .oxlintrc.json grow.
 // The baseline may only go down. Lower it when you remove an exception.
 import config from "../.oxlintrc.json" with { type: "json" };
+import { countApplyViolations } from "./count-apply-violations";
+
+// Bun loads the stylesheet as text; `?raw` gives it a string type through vite/client.
+// Import every stylesheet in src here so its @apply rules are counted.
+import globals from "../src/styles/globals.css?raw" with { type: "text" };
 
 const baseline = {
   overrideFiles: 0,
   contractAllowances: 0,
   arbitraryValueAllowances: 0,
   disabledRules: 0,
+  applyArbitraryValues: 0,
+  applyRawColors: 0,
 };
 
 const requiredRules = [
@@ -44,6 +51,8 @@ const root = isRecord(lintConfig) ? lintConfig : {};
 const rules = isRecord(root["rules"]) ? root["rules"] : {};
 const restyle = ruleOptions(rules["shadcn/no-restyle"]);
 
+const stylesheets: string[] = [globals];
+
 const counts: typeof baseline = {
   overrideFiles: records(root["overrides"])
     .filter((override) =>
@@ -68,6 +77,7 @@ const counts: typeof baseline = {
   disabledRules: requiredRules.filter(
     (rule) => ruleSeverity(rules[rule]) !== "error",
   ).length,
+  ...countApplyViolations(stylesheets),
 };
 
 const keys = [
@@ -75,6 +85,8 @@ const keys = [
   "contractAllowances",
   "arbitraryValueAllowances",
   "disabledRules",
+  "applyArbitraryValues",
+  "applyRawColors",
 ] as const;
 const grown = keys.filter((key) => counts[key] > baseline[key]);
 for (const key of grown) {

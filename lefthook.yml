@@ -11,7 +11,7 @@ pre-commit:
       run: bunx --no-install oxfmt --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true
     - name: ui-lint-exceptions
-      glob: ".oxlintrc.json"
+      glob: "{.oxlintrc.json,src/**/*.css,scripts/*-ui-lint-*.ts,scripts/count-apply-violations*.ts}"
       run: bun run lint:exceptions
 
 pre-push:
