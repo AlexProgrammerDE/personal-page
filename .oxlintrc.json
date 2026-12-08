@@ -354,7 +354,15 @@
     "unicorn/prefer-modern-dom-apis": "error",
     "unicorn/prefer-modern-math-apis": "error",
     "unicorn/prefer-number-properties": "error",
-    "unicorn/relative-url-style": "error"
+    "unicorn/relative-url-style": "error",
+    "unicorn/catch-error-name": [
+      "error",
+      {
+        "ignore": ["^cause$"]
+      }
+    ],
+    "import/first": "error",
+    "eslint/arrow-body-style": "error"
   },
   "overrides": [
     {
