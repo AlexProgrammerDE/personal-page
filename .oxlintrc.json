@@ -292,7 +292,21 @@
     "effecttsgo/effect-try-without-catch": "error",
     "effecttsgo/strict-effect-provide": "error",
     "better-tailwindcss/no-conflicting-classes": "error",
-    "shadcn/no-restyle": ["error", { "allow": ["layout"] }],
+    "shadcn/no-restyle": [
+      "error",
+      { "allow": ["layout"], "deny": ["[*:*", "*-[*:*", "*:[*]:*", "*:*!"] }
+    ],
+    "better-tailwindcss/no-restricted-classes": [
+      "error",
+      {
+        "restrict": [
+          {
+            "pattern": "^!|!$",
+            "message": "Do not use the important modifier. See AGENTS.md, UI lint policy."
+          }
+        ]
+      }
+    ],
     "shadcn/no-raw-colors": "error",
     "shadcn/no-arbitrary-values": "error",
     "shadcn/no-inline-styles": "error",
