@@ -367,6 +367,11 @@
       }
     ],
     "import/first": "error",
+    "typescript/prefer-regexp-exec": "error",
+    "typescript/dot-notation": [
+      "error",
+      { "allowIndexSignaturePropertyAccess": true }
+    ],
     "eslint/arrow-body-style": "error"
   },
   "overrides": [
