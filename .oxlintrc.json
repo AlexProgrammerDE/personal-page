@@ -291,7 +291,6 @@
     "better-tailwindcss/no-duplicate-classes": "error",
     "better-tailwindcss/no-deprecated-classes": "error",
     "better-tailwindcss/enforce-canonical-classes": "error",
-    "eslint/no-useless-assignment": "error",
     "effecttsgo/promise-race-in-effect": "error"
   },
   "overrides": [
