@@ -372,7 +372,25 @@
       "error",
       { "allowIndexSignaturePropertyAccess": true }
     ],
-    "eslint/arrow-body-style": "error"
+    "eslint/arrow-body-style": "error",
+    "effecttsgo/global-random": "error",
+    "effecttsgo/global-fetch": "error",
+    "effecttsgo/global-timers": "error",
+    "effecttsgo/process-env": "error",
+    "eslint/no-template-curly-in-string": "error",
+    "typescript/no-empty-object-type": "error",
+    "typescript/no-empty-interface": "error",
+    "unicorn/require-array-join-separator": "error",
+    "eslint/prefer-object-spread": "error",
+    "typescript/no-var-requires": "error",
+    "eslint/no-labels": "error",
+    "unicorn/no-unreadable-array-destructuring": "error",
+    "typescript/non-nullable-type-assertion-style": "error",
+    "unicorn/custom-error-definition": "error",
+    "promise/param-names": "error",
+    "eslint/func-name-matching": "error",
+    "typescript/parameter-properties": "error",
+    "import/extensions": "error"
   },
   "overrides": [
     {
@@ -411,6 +429,12 @@
         "effecttsgo/process-env": "error",
         "effecttsgo/global-console": "error",
         "effecttsgo/node-builtin-import": "error"
+      }
+    },
+    {
+      "files": ["*.config.ts"],
+      "rules": {
+        "effecttsgo/process-env": "off"
       }
     }
   ]
