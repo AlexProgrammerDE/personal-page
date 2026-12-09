@@ -390,7 +390,8 @@
     "promise/param-names": "error",
     "eslint/func-name-matching": "error",
     "typescript/parameter-properties": "error",
-    "import/extensions": "error"
+    "import/extensions": "error",
+    "effecttsgo/unstable-api-usage": "off"
   },
   "overrides": [
     {
