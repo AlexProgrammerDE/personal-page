@@ -44,7 +44,7 @@
     "tailwindcss": "4.3.5"
   },
   "devDependencies": {
-    "@cloudflare/config": "0.32.1",
+    "@cloudflare/config": "1.0.0",
     "@cloudflare/vite-plugin": "2.0.1",
     "@effect/tsgo": "0.76.2",
     "@shadcn/lint": "0.2.5",
