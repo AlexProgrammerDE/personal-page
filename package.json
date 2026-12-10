@@ -52,7 +52,7 @@
     "@tailwindcss/vite": "4.3.5",
     "@tanstack/eslint-plugin-router": "1.163.0",
     "@tanstack/router-generator": "^1.168.0",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "@types/react": "19.3.3",
     "@vitejs/plugin-react": "^6.2.1",
     "cf": "1.0.0",
