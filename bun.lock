@@ -24,7 +24,7 @@
         "tailwindcss": "4.3.5",
       },
       "devDependencies": {
-        "@cloudflare/config": "0.32.1",
+        "@cloudflare/config": "1.0.0",
         "@cloudflare/vite-plugin": "2.0.1",
         "@effect/tsgo": "0.76.2",
         "@shadcn/lint": "0.2.5",
@@ -104,7 +104,7 @@
 
     "@cloudflare/build-output-utils": ["@cloudflare/build-output-utils@1.0.0", "", { "dependencies": { "@cloudflare/config": "1.0.0" } }, "sha512-xhImRDZSyBr1KqzxipIo325NjysfaX9NMEqVX6FQmUc9N5iYb5U6zwv9IBigngzZNDgUCl0fbH3eHjjENUtGnA=="],
 
-    "@cloudflare/config": ["@cloudflare/config@0.32.1", "", { "dependencies": { "zod": "4.6.6" } }, "sha512-ksIV3OtDJi6CbCWzQjmutFpMGKeALkueX21TyyQOs8NxS2v+DlBYoiYEKVeZOJ4eTDsTLoWyXcyJzOySgImTtg=="],
+    "@cloudflare/config": ["@cloudflare/config@1.0.0", "", { "dependencies": { "zod": "4.6.6" } }, "sha512-Fhy/BF5n7LzJ3TPwFkZzfAa3yp+h0MasTJGW5aJVhL7M3NfdhJSEtUQHTFqxiAYRbnD+hClBes4WsLNsBj/oVQ=="],
 
     "@cloudflare/runtime-types": ["@cloudflare/runtime-types@1.0.1", "", { "dependencies": { "miniflare": "5.20261207.1", "workerd": "1.20261207.1" } }, "sha512-bp9N6nG/odfqRDaXVoOS8EdlTQA/CF0ONL/gcOT22/HJbwYSFpsxgzswTIFEVLf6f0vjPimAINEg6lHB0QvaqA=="],
 
@@ -1276,10 +1276,6 @@
 
     "@babel/highlight/@babel/helper-validator-identifier": ["@babel/helper-validator-identifier@7.22.20", "", {}, "sha512-Y4OZ+ytlatR8AI+8KZfKuL5urKp7qey08ha31L8b3BwewJAoJamTzyvxPR/5D+KkdJCGPq/+8TukHBlY10FX9A=="],
 
-    "@cloudflare/build-output-utils/@cloudflare/config": ["@cloudflare/config@1.0.0", "", { "dependencies": { "zod": "4.6.6" } }, "sha512-Fhy/BF5n7LzJ3TPwFkZzfAa3yp+h0MasTJGW5aJVhL7M3NfdhJSEtUQHTFqxiAYRbnD+hClBes4WsLNsBj/oVQ=="],
-
-    "@cloudflare/vite-plugin/@cloudflare/config": ["@cloudflare/config@1.0.0", "", { "dependencies": { "zod": "4.6.6" } }, "sha512-Fhy/BF5n7LzJ3TPwFkZzfAa3yp+h0MasTJGW5aJVhL7M3NfdhJSEtUQHTFqxiAYRbnD+hClBes4WsLNsBj/oVQ=="],
-
     "@eslint-community/eslint-utils/eslint-visitor-keys": ["eslint-visitor-keys@3.4.3", "", {}, "sha512-wpc+LXeiyiisxPlEkUzU6svyS1frIO3Mgxj1fdy7Pm8Ygzguax2N3Fa/D/ag1WqbOprdI+uY6wMUl8/a2G+iag=="],
 
     "@eslint/config-helpers/@eslint/core": ["@eslint/core@1.2.1", "", { "dependencies": { "@types/json-schema": "^7.0.15" } }, "sha512-MwcE1P+AZ4C6DWlpin/OmOA54mmIZ/+xZuJiQd4SyB29oAJjN30UW9wkKNptW2ctp4cEsvhlLY/CsQ1uoHDloQ=="],
@@ -1313,8 +1309,6 @@
     "@typescript-eslint/typescript-estree/semver": ["semver@7.8.5", "", { "bin": { "semver": "bin/semver.js" } }, "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA=="],
 
     "babel-dead-code-elimination/@babel/traverse": ["@babel/traverse@7.24.0", "", { "dependencies": { "@babel/code-frame": "7.23.5", "@babel/generator": "7.23.6", "@babel/helper-environment-visitor": "7.22.20", "@babel/helper-function-name": "7.23.0", "@babel/helper-hoist-variables": "7.22.5", "@babel/helper-split-export-declaration": "7.22.6", "@babel/parser": "7.24.0", "@babel/types": "7.24.0", "debug": "4.4.3", "globals": "11.12.0" } }, "sha512-HfuJlI8qq3dEDmNU5ChzzpZRWq+oxCZQyMzIMEqLho+AQnhMnKQUzH6ydo3RBl/YjPCuk68Y6s0Gx0AeyULiWw=="],
-
-    "cf/@cloudflare/config": ["@cloudflare/config@1.0.0", "", { "dependencies": { "zod": "4.6.6" } }, "sha512-Fhy/BF5n7LzJ3TPwFkZzfAa3yp+h0MasTJGW5aJVhL7M3NfdhJSEtUQHTFqxiAYRbnD+hClBes4WsLNsBj/oVQ=="],
 
     "chalk/escape-string-regexp": ["escape-string-regexp@1.0.5", "", {}, "sha512-vbRorB5FUQWvla16U8R/qgaFIya2qGzwDrNmCZuYKrbdSUMG6I1ZCGQRefkRVhuOkIGVne7BQ35DSfo1qvJqFg=="],
 
