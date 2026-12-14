@@ -125,22 +125,6 @@
       "rules": {
         "effecttsgo/node-builtin-import": "off"
       }
-    },
-    {
-      "files": ["src/routes/index.tsx"],
-      // As documented in AGENTS.md, the `/` server function provides the layer and runs the
-      // GitHub profile program at this edge.
-      "rules": {
-        "eslint/no-restricted-properties": "off"
-      }
-    },
-    {
-      "files": ["src/server.ts"],
-      // The Cloudflare Worker entry's fetch handler is an async framework boundary that wraps the
-      // TanStack Start handler with redirects and security headers.
-      "rules": {
-        "effecttsgo/async-function": "off"
-      }
     }
   ]
 }
