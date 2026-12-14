@@ -30,7 +30,7 @@ function toError(cause: Cause.Cause<unknown>) {
 }
 
 /** Runs an Effect test body in a scope. Bun's timeout or the test end interrupts it. */
-// oxlint-disable-next-line effecttsgo/missing-pipeable-signature -- Test bodies are not piped.
+// oxlint-disable-next-line effecttsgo/missing-pipeable-signature -- runEffectTest hands its Promise to bun:test and ends every call chain, so a data-last overload has no caller.
 export async function runEffectTest<
   A,
   E,
@@ -47,7 +47,7 @@ export async function runEffectTest<
   );
   const program = Effect.suspend(self).pipe(
     Effect.scoped,
-    // oxlint-disable-next-line effecttsgo/strict-effect-provide -- Each test is an entry point.
+    // oxlint-disable-next-line effecttsgo/strict-effect-provide -- Each test is a root entry point that builds its own layer and releases it when the test ends.
     Effect.provide(layer),
   );
   const controller = new AbortController();
@@ -80,7 +80,7 @@ function register(base: typeof test) {
 }
 
 /** Registers a `bun:test` test whose body is an Effect. */
-// oxlint-disable-next-line effecttsgo/missing-pipeable-signature -- Test registration is not piped.
+// oxlint-disable-next-line effecttsgo/missing-pipeable-signature -- effectTest mirrors the bun:test test(name, body, timeout) registration API, which is never piped.
 export const effectTest = Object.assign(register(test), {
   only: register(test.only),
   skip: register(test.skip),

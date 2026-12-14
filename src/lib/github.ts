@@ -1,7 +1,7 @@
 import "@tanstack/react-start/server-only";
 import { createAppAuth } from "@octokit/auth-app";
 import { Octokit } from "@octokit/core";
-import { Config, Effect, Layer, Option, Redacted, Schema } from "effect";
+import { Config, Effect, Option, Redacted, Schema } from "effect";
 
 import {
   GithubClient,
@@ -75,72 +75,66 @@ const makeOctokit = Effect.fn("GithubClient.makeOctokit")(function* () {
 });
 
 // Build the client on first use. A config failure fails each lookup,
-// so each lookup falls back to the snapshot.
-export const githubClientLayer = Layer.effect(
-  GithubClient,
-  Effect.gen(function* () {
-    const octokit = yield* Effect.cached(
-      makeOctokit().pipe(
-        Effect.catchTag("ConfigError", (cause) =>
-          Effect.fail(GithubConfigError.make({ cause })),
+// so each lookup falls back to the snapshot. The service holds no resources,
+// so each request provides it with Effect.provideServiceEffect.
+export const makeGithubClient = Effect.gen(function* () {
+  const octokit = yield* Effect.cached(
+    makeOctokit().pipe(
+      Effect.catchTag("ConfigError", (cause) =>
+        Effect.fail(GithubConfigError.make({ cause })),
+      ),
+    ),
+  );
+
+  const get = <A>(
+    route: string,
+    params: Record<string, string>,
+    schema: Schema.Decoder<A>,
+  ) =>
+    octokit.pipe(
+      Effect.flatMap((client) =>
+        Effect.tryPromise({
+          try: (signal) =>
+            client.request(route, { ...params, request: { signal } }),
+          catch: (cause) => GithubRequestError.make({ route, cause }),
+        }).pipe(
+          // Abort the request, including any token request, after 4 seconds.
+          Effect.timeout("4 seconds"),
+          Effect.catchTag("TimeoutError", (cause) =>
+            Effect.fail(GithubRequestError.make({ route, cause })),
+          ),
+        ),
+      ),
+      Effect.flatMap(({ data }) =>
+        Schema.decodeUnknownEffect(schema)(data).pipe(
+          Effect.mapError((cause) =>
+            GithubResponseError.make({ route, cause }),
+          ),
         ),
       ),
     );
 
-    const get = <A>(
-      route: string,
-      params: Record<string, string>,
-      schema: Schema.Decoder<A>,
-    ) =>
-      octokit.pipe(
-        Effect.flatMap((client) =>
-          Effect.tryPromise({
-            try: (signal) =>
-              client.request(route, { ...params, request: { signal } }),
-            catch: (cause) => GithubRequestError.make({ route, cause }),
-          }).pipe(
-            // Abort the request, including any token request, after 4 seconds.
-            Effect.timeout("4 seconds"),
-            Effect.catchTag("TimeoutError", (cause) =>
-              Effect.fail(GithubRequestError.make({ route, cause })),
-            ),
-          ),
-        ),
-        Effect.flatMap(({ data }) =>
-          Schema.decodeUnknownEffect(schema)(data).pipe(
-            Effect.mapError((cause) =>
-              GithubResponseError.make({ route, cause }),
-            ),
-          ),
-        ),
-      );
-
-    return {
-      getUser: (username) =>
-        get("GET /users/{username}", { username }, GithubUser).pipe(
-          Effect.map((user) => ({
-            avatar: user.avatar_url,
-            name: user.name ?? user.login,
-            bio: user.bio ?? "",
-            repoCount: user.public_repos,
-            followers: user.followers,
-          })),
-        ),
-      getRepository: (owner, repo) =>
-        get(
-          "GET /repos/{owner}/{repo}",
-          { owner, repo },
-          GithubRepository,
-        ).pipe(
-          Effect.map((data) => ({
-            name: data.name,
-            url: data.html_url,
-            description: data.description ?? "",
-            language: data.language ?? "Unknown",
-            stars: data.stargazers_count,
-            forks: data.forks_count,
-          })),
-        ),
-    };
-  }),
-);
+  return GithubClient.of({
+    getUser: (username) =>
+      get("GET /users/{username}", { username }, GithubUser).pipe(
+        Effect.map((user) => ({
+          avatar: user.avatar_url,
+          name: user.name ?? user.login,
+          bio: user.bio ?? "",
+          repoCount: user.public_repos,
+          followers: user.followers,
+        })),
+      ),
+    getRepository: (owner, repo) =>
+      get("GET /repos/{owner}/{repo}", { owner, repo }, GithubRepository).pipe(
+        Effect.map((data) => ({
+          name: data.name,
+          url: data.html_url,
+          description: data.description ?? "",
+          language: data.language ?? "Unknown",
+          stars: data.stargazers_count,
+          forks: data.forks_count,
+        })),
+      ),
+  });
+});

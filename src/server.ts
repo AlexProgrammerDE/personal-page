@@ -1,6 +1,8 @@
 import handler from "@tanstack/react-start/server-entry";
 import { Effect } from "effect";
 
+import { runEntryEffect } from "./lib/effect-entry";
+
 const redirects: Record<string, string> = {
   "/discord": "https://discord.gg/X4uV74BTKb",
   "/github": "https://github.com/AlexProgrammerDE",
@@ -29,9 +31,7 @@ const handleRequest = Effect.fn("handleRequest")(function* (request: Request) {
 });
 
 const server = {
-  fetch: (request: Request) =>
-    // oxlint-disable-next-line eslint/no-restricted-properties -- Cloudflare Worker fetch entry point runs the root request Effect and must return a Promise.
-    Effect.runPromise(handleRequest(request)),
+  fetch: (request: Request) => runEntryEffect(handleRequest(request)),
 };
 
 export default server;
