@@ -53,6 +53,65 @@
     "dist/**"
   ],
   "rules": {
+    // Run Effects only at runtime boundaries. Mark each boundary with a line exception.
+    "eslint/no-restricted-properties": [
+      "error",
+      {
+        "object": "Effect",
+        "property": "runPromise",
+        "message": "Compose effects and run once at the runtime boundary."
+      },
+      {
+        "object": "Effect",
+        "property": "runPromiseExit",
+        "message": "Keep runtime execution at the application boundary."
+      },
+      {
+        "object": "Effect",
+        "property": "runPromiseWith",
+        "message": "Keep runtime execution at the application boundary."
+      },
+      {
+        "object": "Effect",
+        "property": "runSync",
+        "message": "Keep runtime execution at the application boundary."
+      },
+      {
+        "object": "Effect",
+        "property": "runFork",
+        "message": "Keep runtime execution at the application boundary."
+      },
+      {
+        "object": "Effect",
+        "property": "runSyncExit",
+        "message": "Keep runtime execution at the application boundary."
+      },
+      {
+        "object": "Effect",
+        "property": "runCallback",
+        "message": "Keep runtime execution at the application boundary."
+      },
+      {
+        "object": "Effect",
+        "property": "runForkWith"
+      },
+      {
+        "object": "Effect",
+        "property": "runSyncWith"
+      },
+      {
+        "object": "Effect",
+        "property": "runPromiseExitWith"
+      },
+      {
+        "object": "Effect",
+        "property": "runSyncExitWith"
+      },
+      {
+        "object": "Effect",
+        "property": "runCallbackWith"
+      }
+    ],
     "eslint/class-methods-use-this": [
       "error",
       { "ignoreOverrideMethods": true, "ignoreClassesWithImplements": "all" }

@@ -51,6 +51,7 @@ export async function runEffectTest<
     Effect.provide(layer),
   );
   const controller = new AbortController();
+  // oxlint-disable-next-line eslint/no-restricted-properties -- effectTest is the test runtime entry point that runs each test body.
   const exit = Effect.runPromiseExit(
     // The body type only allows services that the scope and the layers provide.
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion, effecttsgo/unsafe-effect-type-assertion -- TypeScript cannot reduce the excluded generic services to never.
