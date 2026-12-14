@@ -16,7 +16,7 @@
     "paths": {
       "~/*": ["./src/*"]
     },
-    "types": ["vite/client", "node"],
+    "types": ["vite/client", "node", "bun"],
     "allowImportingTsExtensions": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,

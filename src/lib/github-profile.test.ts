@@ -1,8 +1,8 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect } from "bun:test";
 
 import { Effect } from "effect";
 
+import { effectTest } from "../tests/effect-test";
 import {
   GithubClient,
   GithubRequestError,
@@ -26,70 +26,80 @@ const loadWith = (client: {
     repo: string,
   ) => Effect.Effect<Repository, GithubRequestError>;
 }) =>
-  Effect.runPromise(
-    loadGithubProfile().pipe(
-      Effect.provideService(GithubClient, {
-        getUser: client.getUser ?? (() => unavailable("user")),
-        getRepository: client.getRepository ?? (() => unavailable("repo")),
-      }),
-    ),
+  loadGithubProfile().pipe(
+    Effect.provideService(GithubClient, {
+      getUser: client.getUser ?? (() => unavailable("user")),
+      getRepository: client.getRepository ?? (() => unavailable("repo")),
+    }),
   );
 
 const findRepository = (owner: string, repo: string) => {
   const repository = snapshot.repositories.find(
     (r) => r.url === `https://github.com/${owner}/${repo}`,
   );
-  assert.ok(repository, `${owner}/${repo} is in the snapshot`);
+  if (repository === undefined) {
+    throw new Error(`${owner}/${repo} is not in the snapshot`);
+  }
   return repository;
 };
 
-test("keeps the verified profile and projects when GitHub is unavailable", async () => {
-  assert.deepEqual(await loadWith({}), snapshot);
-});
+effectTest(
+  "keeps the verified profile and projects when GitHub is unavailable",
+  () =>
+    Effect.gen(function* () {
+      const result = yield* loadWith({});
+      expect(result).toEqual(snapshot);
+    }),
+);
 
-test("one unavailable project does not discard other updated projects", async () => {
-  const userData = { ...snapshot.userData, followers: 1234 };
-  const result = await loadWith({
-    getUser: () => Effect.succeed(userData),
-    getRepository: (owner, repo) => {
-      const repository = findRepository(owner, repo);
-      return repository.name === "SoulFire"
-        ? unavailable("repo")
-        : Effect.succeed({ ...repository, stars: 1234 });
-    },
-  });
-  assert.deepEqual(result.userData, userData);
-  assert.deepEqual(
-    result.repositories.find((r) => r.name === "SoulFire"),
-    snapshot.repositories.find((r) => r.name === "SoulFire"),
-  );
-  assert.equal(
-    result.repositories.find((r) => r.name === "PistonPost")?.stars,
-    1234,
-  );
-});
+effectTest(
+  "one unavailable project does not discard other updated projects",
+  () =>
+    Effect.gen(function* () {
+      const userData = { ...snapshot.userData, followers: 1234 };
+      const result = yield* loadWith({
+        getUser: () => Effect.succeed(userData),
+        getRepository: (owner, repo) => {
+          const repository = findRepository(owner, repo);
+          return repository.name === "SoulFire"
+            ? unavailable("repo")
+            : Effect.succeed({ ...repository, stars: 1234 });
+        },
+      });
+      expect(result.userData).toEqual(userData);
+      expect(result.repositories.find((r) => r.name === "SoulFire")).toEqual(
+        snapshot.repositories.find((r) => r.name === "SoulFire"),
+      );
+      expect(
+        result.repositories.find((r) => r.name === "PistonPost")?.stars,
+      ).toBe(1234);
+    }),
+);
 
-test("a failed profile lookup still shows refreshed projects", async () => {
-  const result = await loadWith({
-    getRepository: (owner, repo) =>
-      Effect.succeed({ ...findRepository(owner, repo), stars: 5678 }),
-  });
-  assert.deepEqual(result.userData, snapshot.userData);
-  assert.ok(result.repositories.every((r) => r.stars === 5678));
-});
+effectTest("a failed profile lookup still shows refreshed projects", () =>
+  Effect.gen(function* () {
+    const result = yield* loadWith({
+      getRepository: (owner, repo) =>
+        Effect.succeed({ ...findRepository(owner, repo), stars: 5678 }),
+    });
+    expect(result.userData).toEqual(snapshot.userData);
+    expect(result.repositories.every((r) => r.stars === 5678)).toBe(true);
+  }),
+);
 
-test("asks GitHub for the owner and name of each snapshot project", async () => {
-  const requested: string[] = [];
-  await loadWith({
-    getRepository: (owner, repo) => {
-      requested.push(`${owner}/${repo}`);
-      return unavailable("repo");
-    },
-  });
-  assert.deepEqual(
-    requested.toSorted(),
-    snapshot.repositories
-      .map((r) => new URL(r.url).pathname.slice(1))
-      .toSorted(),
-  );
-});
+effectTest("asks GitHub for the owner and name of each snapshot project", () =>
+  Effect.gen(function* () {
+    const requested: string[] = [];
+    yield* loadWith({
+      getRepository: (owner, repo) => {
+        requested.push(`${owner}/${repo}`);
+        return unavailable("repo");
+      },
+    });
+    expect(requested.toSorted()).toEqual(
+      snapshot.repositories
+        .map((r) => new URL(r.url).pathname.slice(1))
+        .toSorted(),
+    );
+  }),
+);
