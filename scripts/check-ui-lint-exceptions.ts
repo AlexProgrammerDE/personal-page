@@ -2,7 +2,7 @@
 // The baseline may only go down. Lower it when you remove an exception.
 import { Record as EffectRecord } from "effect";
 
-import config from "../.oxlintrc.json" with { type: "json" };
+import config from "../.oxlintrc.json" with { type: "jsonc" };
 import { countApplyViolations } from "./count-apply-violations";
 
 // Bun loads the stylesheet as text; `?raw` gives it a string type through vite/client.
