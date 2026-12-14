@@ -457,6 +457,17 @@
   },
   "overrides": [
     {
+      // effect-test.ts is the runtime boundary for Effect tests. It runs each test body
+      // and the shared layers of effectDescribe.
+      // The effect-test.ts exports register or run Bun tests and end every call chain,
+      // so a data-last overload would have no caller.
+      "files": ["src/tests/effect-test.ts"],
+      "rules": {
+        "eslint/no-restricted-properties": "off",
+        "effecttsgo/missing-pipeable-signature": "off"
+      }
+    },
+    {
       "files": ["scripts/**", "*.config.ts", "**/*.test.ts"],
       "rules": {
         "effecttsgo/schema-sync": "off"
