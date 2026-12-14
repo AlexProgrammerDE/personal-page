@@ -468,18 +468,6 @@
       }
     },
     {
-      "files": ["scripts/**", "*.config.ts", "**/*.test.ts"],
-      "rules": {
-        "effecttsgo/schema-sync": "off"
-      }
-    },
-    {
-      "files": ["**/*.test.ts"],
-      "rules": {
-        "effecttsgo/new-promise": "off"
-      }
-    },
-    {
       "files": ["**/*.{ts,tsx,mts,cts}"],
       "rules": {
         "eslint/no-undef": "off"
@@ -505,6 +493,8 @@
         "effecttsgo/node-builtin-import": "error"
       }
     },
+    // cloudflare.config.ts reads GitHub App ids from the build environment when the cf CLI loads
+    // it. That runs before any Effect runtime exists, so Config cannot provide them.
     {
       "files": ["*.config.ts"],
       "rules": {
