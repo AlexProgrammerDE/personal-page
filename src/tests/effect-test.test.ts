@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+// oxlint-disable-next-line effecttsgo/node-builtin-import -- Effect's ChildProcess needs an @effect/platform package, which this repository does not install.
 import { spawnSync } from "node:child_process";
 
 import {
@@ -38,43 +39,61 @@ const fixture = Config.Boolean("EFFECT_TEST_FIXTURE").pipe(
   Config.withDefault(false),
 );
 
-test("runs finalizers after the test body", async () => {
-  const events: string[] = [];
-  await runEffectTest(() =>
-    Effect.acquireRelease(
-      Effect.sync(() => events.push("acquire")),
-      () => Effect.sync(() => events.push("release")),
-    ).pipe(Effect.andThen(Effect.sync(() => events.push("use")))),
+// Succeeds with the error that `run` rejects with. A run that resolves fails the test.
+const rejection = (run: () => Promise<void>) =>
+  Effect.promise(run).pipe(
+    Effect.sandbox,
+    Effect.flip,
+    Effect.map(Cause.squash),
   );
-  expect(events).toStrictEqual(["acquire", "use", "release"]);
-});
 
-test("rejects with the original error and its message", async () => {
-  const failure = await runEffectTest(() =>
-    Effect.fail(Boom.make({ message: "the server is offline" })),
-  ).catch((error: unknown) => error);
-  expect(failure).toBeInstanceOf(Boom);
-  expect(failure).toHaveProperty("message", "the server is offline");
-});
+effectTest("runs finalizers after the test body", () =>
+  Effect.gen(function* () {
+    const events: string[] = [];
+    yield* Effect.promise(() =>
+      runEffectTest(() =>
+        Effect.acquireRelease(
+          Effect.sync(() => events.push("acquire")),
+          () => Effect.sync(() => events.push("release")),
+        ).pipe(Effect.andThen(Effect.sync(() => events.push("use")))),
+      ),
+    );
+    expect(events).toStrictEqual(["acquire", "use", "release"]);
+  }),
+);
 
-test("reports every reason when the cause holds several", async () => {
-  const cause = Cause.fail(Boom.make({ message: "first failure" })).pipe(
-    Cause.combine(Cause.die(new Error("second failure"))),
-  );
-  const failure = await runEffectTest(() => Effect.failCause(cause)).catch(
-    (error: unknown) => error,
-  );
-  expect(failure).not.toBeInstanceOf(Boom);
-  expect(failure).toBeInstanceOf(Error);
-  expect(failure).toHaveProperty(
-    "message",
-    expect.stringContaining("first failure"),
-  );
-  expect(failure).toHaveProperty(
-    "message",
-    expect.stringContaining("second failure"),
-  );
-});
+effectTest("rejects with the original error and its message", () =>
+  Effect.gen(function* () {
+    const failure = yield* rejection(() =>
+      runEffectTest(() =>
+        Effect.fail(Boom.make({ message: "the server is offline" })),
+      ),
+    );
+    expect(failure).toBeInstanceOf(Boom);
+    expect(failure).toHaveProperty("message", "the server is offline");
+  }),
+);
+
+effectTest("reports every reason when the cause holds several", () =>
+  Effect.gen(function* () {
+    const cause = Cause.fail(Boom.make({ message: "first failure" })).pipe(
+      Cause.combine(Cause.die(new Error("second failure"))),
+    );
+    const failure = yield* rejection(() =>
+      runEffectTest(() => Effect.failCause(cause)),
+    );
+    expect(failure).not.toBeInstanceOf(Boom);
+    expect(failure).toBeInstanceOf(Error);
+    expect(failure).toHaveProperty(
+      "message",
+      expect.stringContaining("first failure"),
+    );
+    expect(failure).toHaveProperty(
+      "message",
+      expect.stringContaining("second failure"),
+    );
+  }),
+);
 
 const interrupted: string[] = [];
 const ended: Promise<void>[] = [];
@@ -90,10 +109,19 @@ test("interrupts the body when the test ends before it", () => {
   );
 });
 
-test("waits for the interrupted body's finalizers", async () => {
-  expect(interrupted).toStrictEqual(["released"]);
-  expect(await Promise.all(ended)).toStrictEqual([undefined]);
-});
+effectTest("waits for the interrupted body's finalizers", () =>
+  Effect.gen(function* () {
+    expect(interrupted).toStrictEqual(["released"]);
+    const results = yield* Effect.forEach(
+      ended,
+      (run) => Effect.promise(() => run),
+      {
+        concurrency: "unbounded",
+      },
+    );
+    expect(results).toStrictEqual([undefined]);
+  }),
+);
 
 effectTest(
   "provides the layer and the test clock",
