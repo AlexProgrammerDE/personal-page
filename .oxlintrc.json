@@ -457,8 +457,10 @@
   },
   "overrides": [
     {
-      // The effect-test.ts exports register or run Bun tests and end every call chain,
-      // so a data-last overload would have no caller.
+      // This config turns on the missing-pipeable-signature style rule for every file. The
+      // effect-test.ts exports mirror bun:test's fixed-arity test(name, fn, options) and
+      // describe(name, fn) registration calls. They end every call chain, so a data-last
+      // overload would have no caller.
       "files": ["src/tests/effect-test.ts"],
       "rules": {
         "effecttsgo/missing-pipeable-signature": "off"
@@ -495,7 +497,7 @@
     // cloudflare.config.ts reads GitHub App ids from the build environment when the cf CLI loads
     // it. That runs before any Effect runtime exists, so Config cannot provide them.
     {
-      "files": ["*.config.ts"],
+      "files": ["cloudflare.config.ts"],
       "rules": {
         "effecttsgo/process-env": "off"
       }
