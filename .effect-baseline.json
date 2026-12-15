@@ -1,5 +1,4 @@
 {
-  "src/lib/effect-entry.test.ts#async-function": 3,
   "src/tests/effect-test.test.ts#async-function": 4,
   "src/tests/effect-test.test.ts#node-builtin-import": 1,
   "src/tests/effect-test.ts#async-function": 3,

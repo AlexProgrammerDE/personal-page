@@ -1,24 +1,33 @@
-import { expect, test } from "bun:test";
+import { expect } from "bun:test";
 
-import { Effect } from "effect";
+import { Cause, Effect } from "effect";
 
+import { effectTest } from "../tests/effect-test";
 import { runEntryEffect } from "./effect-entry";
 
-async function rejection(run: Promise<unknown>) {
-  try {
-    await run;
-  } catch (error) {
-    return error;
-  }
-  throw new Error("Expected the entry Effect to reject");
-}
+// Succeeds with the error that `run` rejects with. A run that resolves fails the test.
+const rejection = <A>(run: () => Promise<A>) =>
+  Effect.promise(run).pipe(
+    Effect.sandbox,
+    Effect.flip,
+    Effect.map(Cause.squash),
+  );
 
-test("resolves with the Effect's value", async () => {
-  expect(await runEntryEffect(Effect.succeed(42))).toBe(42);
-});
+effectTest("resolves with the Effect's value", () =>
+  Effect.gen(function* () {
+    const value = yield* Effect.promise(() =>
+      runEntryEffect(Effect.succeed(42)),
+    );
+    expect(value).toBe(42);
+  }),
+);
 
-test("rejects with the typed failure itself", async () => {
-  const failure = new Error("GitHub is unavailable");
-  const run = Effect.fail(failure).pipe(runEntryEffect);
-  expect(await rejection(run)).toBe(failure);
-});
+effectTest("rejects with the typed failure itself", () =>
+  Effect.gen(function* () {
+    const failure = new Error("GitHub is unavailable");
+    const rejected = yield* rejection(() =>
+      Effect.fail(failure).pipe(runEntryEffect),
+    );
+    expect(rejected).toBe(failure);
+  }),
+);
