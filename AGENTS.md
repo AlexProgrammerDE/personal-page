@@ -50,6 +50,7 @@
 - Run programs only at the edge. The `/` route's server function provides the layer and calls `Effect.runPromise`. Tests provide a fake `GithubClient` with `Effect.provideService`.
 - Oxlint runs the `effecttsgo` rules. `bun install` patches Oxlint through the `prepare` script.
 - `bun run lint:effect` runs the type-aware Effect pass with `.oxlint-effect.json`. It must report zero findings, including warnings. `bun run lint` runs it too.
+- The Effect pass also bans `throw` and `try` statements (`effect-native/no-throw` and `effect-native/no-try`, from the local Oxlint plugin `lint/effect-native.mjs`) and Promise chains with `.then`, `.catch` or `.finally` (`promise/prefer-await-to-then`). Fail with a `Schema.TaggedError`, use `Effect.try`, `Effect.tryPromise` or `Effect.ensuring`, and compose Effects. Allow an exception only where an outside API requires it, with a reason.
 
 ## Analytics consent
 

@@ -37,10 +37,9 @@ const findRepository = (owner: string, repo: string) => {
   const repository = snapshot.repositories.find(
     (r) => r.url === `https://github.com/${owner}/${repo}`,
   );
-  if (repository === undefined) {
-    throw new Error(`${owner}/${repo} is not in the snapshot`);
-  }
-  return repository;
+  return repository === undefined
+    ? Effect.die(new Error(`${owner}/${repo} is not in the snapshot`))
+    : Effect.succeed(repository);
 };
 
 effectTest(
@@ -59,12 +58,14 @@ effectTest(
       const userData = { ...snapshot.userData, followers: 1234 };
       const result = yield* loadWith({
         getUser: () => Effect.succeed(userData),
-        getRepository: (owner, repo) => {
-          const repository = findRepository(owner, repo);
-          return repository.name === "SoulFire"
-            ? unavailable("repo")
-            : Effect.succeed({ ...repository, stars: 1234 });
-        },
+        getRepository: (owner, repo) =>
+          findRepository(owner, repo).pipe(
+            Effect.flatMap((repository) =>
+              repository.name === "SoulFire"
+                ? unavailable("repo")
+                : Effect.succeed({ ...repository, stars: 1234 }),
+            ),
+          ),
       });
       expect(result.userData).toEqual(userData);
       expect(result.repositories.find((r) => r.name === "SoulFire")).toEqual(
@@ -80,7 +81,9 @@ effectTest("a failed profile lookup still shows refreshed projects", () =>
   Effect.gen(function* () {
     const result = yield* loadWith({
       getRepository: (owner, repo) =>
-        Effect.succeed({ ...findRepository(owner, repo), stars: 5678 }),
+        findRepository(owner, repo).pipe(
+          Effect.map((repository) => ({ ...repository, stars: 5678 })),
+        ),
     });
     expect(result.userData).toEqual(snapshot.userData);
     expect(result.repositories.every((r) => r.stars === 5678)).toBe(true);

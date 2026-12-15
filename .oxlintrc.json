@@ -45,7 +45,10 @@
       "note": "See AGENTS.md, UI lint policy."
     }
   },
+  // lint/effect-native.mjs is the shared effect-native Oxlint plugin. Oxlint loads it as
+  // plain JavaScript with an untyped plugin API, so the type-aware rules here cannot check it.
   "ignorePatterns": [
+    "lint/effect-native.mjs",
     "src/routeTree.gen.ts",
     ".cloudflare/**",
     ".tanstack/**",
