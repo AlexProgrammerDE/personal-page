@@ -56,6 +56,7 @@
     "dist/**"
   ],
   "rules": {
+    "unicorn/no-useless-switch-case": "error",
     // Run Effects only at runtime boundaries. Mark each boundary with a line exception.
     "eslint/no-restricted-properties": [
       "error",
