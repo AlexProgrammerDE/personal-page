@@ -9,7 +9,7 @@
     "typecheck": "bun run cf-typegen && bun run generate:routes && tsrs --noEmit",
     "test": "bun test",
     "fix": "oxlint --fix && oxfmt",
-    "lint:effect": "bun check-effect.ts",
+    "lint:effect": "oxlint --type-aware -c .oxlint-effect.json --deny-warnings .",
     "lint": "oxlint && bun run lint:effect",
     "lint:exceptions": "bun test ./scripts && bun scripts/check-ui-lint-exceptions.ts",
     "format": "oxfmt",

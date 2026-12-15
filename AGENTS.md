@@ -49,6 +49,7 @@
 - `src/lib/github.ts` is server-only. Its `githubClientLayer` reads the GitHub App settings with `Config`, calls Octokit with a 4 second timeout, and checks responses with `Schema`.
 - Run programs only at the edge. The `/` route's server function provides the layer and calls `Effect.runPromise`. Tests provide a fake `GithubClient` with `Effect.provideService`.
 - Oxlint runs the `effecttsgo` rules. `bun install` patches Oxlint through the `prepare` script.
+- `bun run lint:effect` runs the type-aware Effect pass with `.oxlint-effect.json`. It must report zero findings, including warnings. `bun run lint` runs it too.
 
 ## Analytics consent
 
