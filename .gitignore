@@ -59,3 +59,33 @@ dist/
 .cloudflare/
 src/routeTree.gen.ts
 worker-configuration.d.ts
+
+# Keep local tool state, caches and secrets out of Git.
+# Dependencies
+node_modules/
+# Cloudflare, Wrangler and Miniflare local state
+.wrangler/
+.mf/
+# Local secrets and environment overrides
+.env
+.env.*
+*.p12
+*.pfx
+!.env.example
+# Local databases
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+# Tool caches
+.turbo/
+# Test output
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+.playwright-mcp/
+# Logs and OS files
+*.log
+Thumbs.db
