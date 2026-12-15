@@ -48,6 +48,7 @@
   "devDependencies": {
     "@cloudflare/config": "1.1.1",
     "@cloudflare/vite-plugin": "2.0.3",
+    "@effect/platform-bun": "4.2.1",
     "@effect/tsgo": "0.76.2",
     "@shadcn/lint": "0.2.5",
     "@tailwindcss/typography": "0.5.20",

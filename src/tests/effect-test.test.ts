@@ -1,7 +1,6 @@
 import { expect, test } from "bun:test";
-// oxlint-disable-next-line effecttsgo/node-builtin-import -- Effect's ChildProcess needs an @effect/platform package, which this repository does not install.
-import { spawnSync } from "node:child_process";
 
+import { BunServices } from "@effect/platform-bun";
 import {
   Cause,
   Config,
@@ -12,7 +11,9 @@ import {
   Layer,
   Ref,
   Schema,
+  Stream,
 } from "effect";
+import { ChildProcess, ChildProcessSpawner } from "effect/process";
 import { TestClock, TestConsole } from "effect/testing";
 
 import { effectDescribe, effectTest, runEffectTest } from "./effect-test";
@@ -266,31 +267,45 @@ effectDescribe("fixture block", database, (it) => {
 });
 
 // Runs the fixture tests of this file in a child `bun test` with extra environment variables.
-function runFixtures(env: Readonly<Record<string, string>>) {
-  const child = spawnSync(
-    process.execPath,
-    ["test", import.meta.filename, "--test-name-pattern", "fixture"],
-    {
-      encoding: "utf8",
-      env: { ...process.env, EFFECT_TEST_FIXTURE: "false", ...env },
-    },
-  );
-  return { status: child.status, report: `${child.stdout}${child.stderr}` };
-}
+const runFixtures = (env: Readonly<Record<string, string>>) =>
+  Effect.gen(function* () {
+    const child = yield* ChildProcess.make(
+      process.execPath,
+      ["test", import.meta.filename, "--test-name-pattern", "fixture"],
+      { env: { EFFECT_TEST_FIXTURE: "false", ...env }, extendEnv: true },
+    );
+    const [report, status] = yield* Effect.all(
+      [child.all.pipe(Stream.decodeText, Stream.mkString), child.exitCode],
+      { concurrency: "unbounded" },
+    );
+    return { status, report };
+  });
 
-test("names each case and fails the tests of a layer that cannot build", () => {
-  const { status, report } = runFixtures({ EFFECT_TEST_FIXTURE: "true" });
-  expect(status).toBe(1);
-  expect(report).toContain("(fail) fixture case survival");
-  expect(report).toContain("(fail) fixture case creative");
-  expect(report).toContain("(fail) fixture block > fixture uses the layer");
-  expect(report).toContain("error: the database is offline");
-  expect(report).toContain("3 fail");
-});
+effectTest(
+  "names each case and fails the tests of a layer that cannot build",
+  () =>
+    Effect.gen(function* () {
+      const { status, report } = yield* runFixtures({
+        EFFECT_TEST_FIXTURE: "true",
+      });
+      expect(status).toBe(ChildProcessSpawner.ExitCode(1));
+      expect(report).toContain("(fail) fixture case survival");
+      expect(report).toContain("(fail) fixture case creative");
+      expect(report).toContain("(fail) fixture block > fixture uses the layer");
+      expect(report).toContain("error: the database is offline");
+      expect(report).toContain("3 fail");
+    }),
+  { layer: BunServices.layer },
+);
 
 // Bun throws when a module reads `test.only` while CI=true, which GitHub Actions sets.
-test("loads in CI", () => {
-  const { status, report } = runFixtures({ CI: "true" });
-  expect(report).toContain("3 pass");
-  expect(status).toBe(0);
-});
+effectTest(
+  "loads in CI",
+  () =>
+    Effect.gen(function* () {
+      const { status, report } = yield* runFixtures({ CI: "true" });
+      expect(report).toContain("3 pass");
+      expect(status).toBe(ChildProcessSpawner.ExitCode(0));
+    }),
+  { layer: BunServices.layer },
+);
