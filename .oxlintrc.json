@@ -56,6 +56,9 @@
     "dist/**"
   ],
   "rules": {
+    "unicorn/no-process-exit": "error",
+    "promise/no-multiple-resolved": "error",
+    "promise/no-nesting": "error",
     "unicorn/no-useless-switch-case": "error",
     // Run Effects only at runtime boundaries. Mark each boundary with a line exception.
     "eslint/no-restricted-properties": [
@@ -178,7 +181,7 @@
         "null": "ignore"
       }
     ],
-    "eslint/no-await-in-loop": "off",
+    "eslint/no-await-in-loop": "error",
     "import/no-cycle": ["error", { "ignoreTypes": true }],
     "unicorn/no-useless-undefined": "off",
     "typescript/prefer-readonly-parameter-types": "off",
@@ -192,7 +195,7 @@
     "eslint/no-warning-comments": "off",
     "eslint/no-negated-condition": "off",
     "unicorn/no-negated-condition": "off",
-    "eslint/require-await": "off",
+    "eslint/require-await": "error",
     "typescript/strict-boolean-expressions": "off",
     "typescript/consistent-type-definitions": ["error", "interface"],
 
