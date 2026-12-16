@@ -1,10 +1,11 @@
-import { expect } from "bun:test";
+import { expect, test } from "bun:test";
 
 import { Effect } from "effect";
 
 import { effectTest } from "../tests/effect-test";
 import {
   GithubClient,
+  snapshotDiagnostic,
   GithubRequestError,
   loadGithubProfile,
 } from "./github-profile";
@@ -106,3 +107,15 @@ effectTest("asks GitHub for the owner and name of each snapshot project", () =>
     );
   }),
 );
+
+test("fallback diagnostics omit request paths and private causes", () => {
+  const failure = GithubRequestError.make({
+    route: "GET /users/private",
+    cause: { status: 403, headers: { authorization: "private" } },
+  });
+  expect(snapshotDiagnostic("user")(failure)).toEqual({
+    route: "user",
+    category: "request",
+    status: 403,
+  });
+});
