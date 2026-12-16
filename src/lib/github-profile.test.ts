@@ -38,7 +38,7 @@ const findRepository = (owner: string, repo: string) => {
     (r) => r.url === `https://github.com/${owner}/${repo}`,
   );
   return repository === undefined
-    ? Effect.die(new Error(`${owner}/${repo} is not in the snapshot`))
+    ? expect.unreachable(`${owner}/${repo} is not in the snapshot`)
     : Effect.succeed(repository);
 };
 
