@@ -50,6 +50,8 @@
     "@cloudflare/vite-plugin": "2.0.3",
     "@effect/platform-bun": "4.2.1",
     "@effect/tsgo": "0.76.2",
+    "@secretlint/core": "13.1.0",
+    "@secretlint/secretlint-rule-preset-recommend": "13.1.0",
     "@shadcn/lint": "0.2.5",
     "@tailwindcss/typography": "0.5.20",
     "@tailwindcss/vite": "4.3.5",
