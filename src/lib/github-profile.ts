@@ -93,7 +93,10 @@ export const loadGithubProfile = Effect.fn("GithubProfile.load")(function* () {
             snapshotDiagnostic("user")(failure),
           ),
         ),
-        Effect.orElseSucceed(() => snapshot.userData),
+        Effect.orElseSucceed((): UserData => ({
+          ...snapshot.userData,
+          saved: true,
+        })),
       ),
       Effect.forEach(
         snapshot.repositories,
@@ -102,7 +105,7 @@ export const loadGithubProfile = Effect.fn("GithubProfile.load")(function* () {
             .slice(1)
             .split("/");
           if (owner === undefined || repo === undefined) {
-            return Effect.succeed(repository);
+            return Effect.succeed<Repository>({ ...repository, saved: true });
           }
           return github.getRepository(owner, repo).pipe(
             Effect.tapError((failure) =>
@@ -111,7 +114,10 @@ export const loadGithubProfile = Effect.fn("GithubProfile.load")(function* () {
                 snapshotDiagnostic("repository")(failure),
               ),
             ),
-            Effect.orElseSucceed(() => repository),
+            Effect.orElseSucceed((): Repository => ({
+              ...repository,
+              saved: true,
+            })),
           );
         },
         { concurrency: "unbounded" },

@@ -1,16 +1,21 @@
-import { ClientOnly } from "@tanstack/react-router";
 import { CodeIcon, EyeIcon } from "lucide-react";
-import { lazy, Suspense, useState } from "react";
+import { useState } from "react";
 import Markdown from "react-markdown";
+import type { Components } from "react-markdown";
 
+import ProfileImage from "~/components/ProfileImage";
 import { cn } from "~/lib/utils";
 
-const MDEditor = lazy(() => import("@uiw/react-md-editor"));
+const components: Components = {
+  img: ({ src, alt }) => (
+    <ProfileImage src={typeof src === "string" ? src : ""} alt={alt ?? ""} />
+  ),
+};
 
 const defaultText = `# About Me
 
-[![contains-cat-gif-badge](https://forthebadge.com/images/badges/contains-cat-gifs.svg)](https://forthebadge.com)
-[![powered-by-black-magic-badge](https://forthebadge.com/images/badges/powered-by-black-magic.svg)](https://forthebadge.com)
+[![Contains cat GIFs](https://forthebadge.com/images/badges/contains-cat-gifs.svg)](https://forthebadge.com)
+[![Powered by black magic](https://forthebadge.com/images/badges/powered-by-black-magic.svg)](https://forthebadge.com)
 
 ## Who is this guy?
 
@@ -45,19 +50,20 @@ datacenters and configured DDoS protection. I've also worked on a few projects w
 [extra gif 5]: <> (https://media.tenor.com/HGWcMb_HJo8AAAAi/cat-cat-meme.gif)`;
 
 export default function AboutMeBlock() {
-  const [text, setText] = useState<string>(defaultText);
-  const [isEditing, setIsEditing] = useState<boolean>(false);
+  const [text, setText] = useState(defaultText);
+  const [isEditing, setIsEditing] = useState(false);
 
   return (
-    <div className="flex size-full grow flex-col rounded-2xl border border-editor-border bg-editor">
-      <div className="flex h-20 flex-row rounded-t-2xl bg-editor-toolbar">
+    <div className="flex size-full min-w-0 grow flex-col rounded-2xl border border-editor-border bg-editor">
+      <div className="flex h-14 flex-row rounded-t-2xl bg-editor-toolbar">
         <button
           type="button"
           className={cn(
             "flex w-32 flex-row justify-center rounded-tl-2xl p-2 text-lg font-bold md:w-40 md:text-xl",
             { "bg-editor": !isEditing },
           )}
-          onMouseDown={() => {
+          aria-pressed={!isEditing}
+          onClick={() => {
             setIsEditing(false);
           }}
         >
@@ -70,7 +76,8 @@ export default function AboutMeBlock() {
             "flex w-32 flex-row justify-center rounded-tr-none p-2 text-lg font-bold md:w-40 md:text-xl",
             { "bg-editor": isEditing },
           )}
-          onMouseDown={() => {
+          aria-pressed={isEditing}
+          onClick={() => {
             setIsEditing(true);
           }}
         >
@@ -78,34 +85,28 @@ export default function AboutMeBlock() {
           <p className="my-auto">Edit File</p>
         </button>
       </div>
-      <div className="flex grow flex-row">
-        <div className="flex grow flex-col p-2 pb-0 md:p-6 md:pb-0">
-          <div className={cn("flex grow flex-col", { hidden: !isEditing })}>
-            <ClientOnly>
-              <Suspense fallback={null}>
-                <MDEditor
-                  className="mb-2 size-full grow md:mb-6"
-                  hideToolbar
-                  preview="edit"
-                  value={text}
-                  onChange={(value) => {
-                    if (value !== "") setText(value);
-                  }}
-                />
-              </Suspense>
-            </ClientOnly>
+      <div className="flex min-w-0 grow flex-col gap-3 p-4 md:p-6">
+        {isEditing ? (
+          <p className="text-sm" id="preview-note">
+            Edits stay in this tab. Reload the page to restore the original.
+          </p>
+        ) : null}
+        <textarea
+          hidden={!isEditing}
+          aria-label="About me Markdown"
+          aria-describedby={isEditing ? "preview-note" : undefined}
+          className="min-h-96 w-full grow resize-y rounded-md border border-editor-border bg-editor p-3 font-mono text-base focus-visible:outline-2 focus-visible:outline-text"
+          spellCheck={false}
+          value={text}
+          onChange={(event) => {
+            setText(event.currentTarget.value);
+          }}
+        />
+        {isEditing ? null : (
+          <div className="prose max-w-none grow wrap-anywhere prose-invert">
+            <Markdown components={components}>{text}</Markdown>
           </div>
-          <div
-            className={cn(
-              "prose mb-2 grow overflow-x-auto prose-invert md:mb-6",
-              {
-                hidden: isEditing,
-              },
-            )}
-          >
-            <Markdown>{text}</Markdown>
-          </div>
-        </div>
+        )}
       </div>
     </div>
   );

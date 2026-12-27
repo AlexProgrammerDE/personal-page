@@ -63,11 +63,10 @@
 
 @layer utilities {
   html {
-    @apply scroll-smooth bg-background;
+    @apply bg-background motion-safe:scroll-smooth;
     overflow-y: scroll;
     /*noinspection CssUnknownProperty*/
     scrollbar-color: #119f6f #222433;
-    scroll-behavior: smooth;
   }
 
   html::-webkit-scrollbar-track-piece {

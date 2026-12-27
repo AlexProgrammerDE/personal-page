@@ -1,4 +1,5 @@
 export interface Repository {
+  saved?: true;
   name: string;
   url: string;
   description: string;
@@ -8,6 +9,7 @@ export interface Repository {
 }
 
 export interface UserData {
+  saved?: true;
   avatar: string;
   name: string;
   bio: string;

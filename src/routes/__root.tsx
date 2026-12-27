@@ -1,6 +1,4 @@
 import "@fontsource-variable/inter";
-import "@uiw/react-md-editor/markdown-editor.css";
-import "@uiw/react-markdown-preview/markdown.css";
 import { createRootRoute, Outlet } from "@tanstack/react-router";
 
 import RootDocument from "~/components/RootDocument";
