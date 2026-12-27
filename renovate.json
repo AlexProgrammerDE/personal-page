@@ -3,20 +3,14 @@
     "config:recommended",
     "group:allNonMajor",
     ":semanticCommits",
-    "helpers:pinGitHubActionDigests"
+    "helpers:pinGitHubActionDigests",
+    "github>AlexProgrammerDE/ai-env//tools/effect/v1/renovate#830c175d870b53203dd91199808af86add2b1f64"
   ],
   "packageRules": [
     {
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
       "automerge": true,
       "automergeType": "branch"
-    },
-    {
-      "description": "Effect patches specific Oxlint and tsrs builds. Test changes together and wait for a companion update before opening a PR.",
-      "matchPackageNames": ["@effect/tsgo", "oxlint", "tsrs"],
-      "groupName": "Effect toolchain",
-      "separateMajorMinor": false,
-      "minimumGroupSize": 2
     }
   ]
 }
